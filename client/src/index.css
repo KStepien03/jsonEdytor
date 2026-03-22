@@ -1,0 +1,233 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  body {
+    @apply antialiased transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .btn-icon {
+    @apply p-2 rounded-lg transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-accent-600 hover:bg-accent-700 active:bg-accent-800 text-white rounded-lg font-medium shadow-sm transition-all duration-200 active:scale-95 flex items-center gap-2;
+  }
+
+  .panel {
+    @apply border bg-white dark:bg-dark-900 border-gray-200 dark:border-dark-800;
+  }
+}
+
+/* Light theme */
+.light body {
+  @apply bg-gray-50 text-gray-900 font-sans antialiased;
+}
+
+/* Dark theme */
+.dark body {
+  @apply bg-dark-950 text-dark-50 font-sans antialiased;
+}
+
+.dark ::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+.dark ::-webkit-scrollbar-track {
+  @apply bg-dark-800 rounded;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-dark-600 rounded hover:bg-dark-500 transition-colors;
+}
+
+.light ::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+.light ::-webkit-scrollbar-track {
+  @apply bg-gray-200 rounded;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 rounded hover:bg-gray-500 transition-colors;
+}
+
+::selection {
+  @apply bg-accent-500/30;
+}
+
+@layer components {
+  /* Dark theme buttons */
+  .dark .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 
+           font-medium rounded-lg transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-offset-2 
+           focus:ring-offset-dark-900 disabled:opacity-50 
+           disabled:cursor-not-allowed;
+  }
+
+  /* Light theme buttons */
+  .light .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 
+           font-medium rounded-lg transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-offset-2 
+           focus:ring-offset-white disabled:opacity-50 
+           disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-accent-500 text-white hover:bg-accent-600 
+           focus:ring-accent-500 shadow-lg shadow-accent-500/25;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-dark-700 text-dark-100 hover:bg-dark-600 
+           focus:ring-dark-500 border border-dark-600;
+  }
+
+  .light .btn-secondary {
+    @apply bg-gray-200 text-gray-800 hover:bg-gray-300 
+           focus:ring-gray-400 border border-gray-300;
+  }
+
+  .dark .btn-ghost {
+    @apply bg-transparent text-dark-300 hover:text-dark-100 
+           hover:bg-dark-700 focus:ring-dark-500;
+  }
+
+  .light .btn-ghost {
+    @apply bg-transparent text-gray-600 hover:text-gray-900 
+           hover:bg-gray-200 focus:ring-gray-400;
+  }
+
+  .btn-danger {
+    @apply bg-error-500 text-white hover:bg-error-600 
+           focus:ring-error-500 shadow-lg shadow-error-500/25;
+  }
+
+  .btn-success {
+    @apply bg-success-500 text-white hover:bg-success-600 
+           focus:ring-success-500 shadow-lg shadow-success-500/25;
+  }
+
+  .dark .input {
+    @apply w-full px-4 py-2.5 bg-dark-800 border border-dark-600 
+           rounded-lg text-dark-100 placeholder-dark-500
+           focus:outline-none focus:ring-2 focus:ring-accent-500 
+           focus:border-transparent transition-all duration-200;
+  }
+
+  .light .input {
+    @apply w-full px-4 py-2.5 bg-white border border-gray-300 
+           rounded-lg text-gray-900 placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-accent-500 
+           focus:border-transparent transition-all duration-200;
+  }
+
+  .dark .card {
+    @apply bg-dark-800 border border-dark-700 rounded-xl 
+           shadow-xl shadow-black/20;
+  }
+
+  .light .card {
+    @apply bg-white border border-gray-200 rounded-xl 
+           shadow-xl shadow-gray-200/50;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full 
+           text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-success-500/20 text-success-400;
+  }
+
+  .badge-error {
+    @apply bg-error-500/20 text-error-400;
+  }
+
+  .badge-warning {
+    @apply bg-warning-500/20 text-warning-400;
+  }
+
+  .badge-info {
+    @apply bg-accent-500/20 text-accent-400;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-400 to-accent-600 
+           bg-clip-text text-transparent;
+  }
+
+  .dark .glass {
+    @apply bg-dark-800/80 backdrop-blur-xl;
+  }
+
+  .light .glass {
+    @apply bg-white/80 backdrop-blur-xl;
+  }
+
+  .animate-in {
+    animation: animateIn 0.3s ease-out forwards;
+  }
+
+  @keyframes animateIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Monaco Editor customizations - Dark theme */
+.dark .monaco-editor {
+  border-radius: 0.5rem;
+}
+
+.dark .monaco-editor .margin {
+  background-color: #202123 !important;
+}
+
+.dark .monaco-editor,
+.dark .monaco-editor-background,
+.dark .monaco-editor .inputarea.ime-input {
+  background-color: #202123 !important;
+}
+
+/* Monaco Editor customizations - Light theme */
+.light .monaco-editor {
+  border-radius: 0.5rem;
+}
+
+.light .monaco-editor .margin {
+  background-color: #ffffff !important;
+}
+
+.light .monaco-editor,
+.light .monaco-editor-background,
+.light .monaco-editor .inputarea.ime-input {
+  background-color: #ffffff !important;
+}

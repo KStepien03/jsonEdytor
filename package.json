@@ -1,0 +1,29 @@
+{
+  "name": "data-editor-pro",
+  "version": "1.0.0",
+  "description": "A modern Data Editor with JSON, SQL, MongoDB conversion, validation, dark theme, and PostgreSQL storage",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "client": "cd client && npm run dev",
+    "server": "cd server && npm run dev",
+    "build": "cd client && npm run build",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install"
+  },
+  "keywords": [
+    "json",
+    "sql",
+    "mongodb",
+    "data",
+    "editor",
+    "converter",
+    "react",
+    "postgresql",
+    "validation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
